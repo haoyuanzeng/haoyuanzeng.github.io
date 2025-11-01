@@ -30,6 +30,52 @@ body {
   margin-right: 0px;
 } 
 
+.collapsible {
+  background-color: white;
+  color: black;
+  font-size: 1.3em;
+  font-weight: 400;
+  font-family: Palatino, "Palatino Linotype", serif;
+  cursor: pointer;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  width: 100%;
+  border: none;                     /* remove all borders first */
+  border-bottom: 1px solid rgb(220, 220, 220); /* only bottom border */
+  text-align: justify;
+  outline: none;
+  padding: 0.5em 0;
+}
+
+.active, .collapsible:hover {
+  background-color: #ffffff;
+  color: #000;
+  border-bottom: 1px solid rgb(180, 180, 180); /* slightly darker on hover */
+}
+
+.collapsible:not(:has(+ .content:empty)):after {
+  content: '\002B'; 
+  color: rgb(130, 130, 130);
+  font-weight: bold;
+  float: right;
+  margin-left: 10px;
+  transition: transform 0.2s ease;
+}
+
+.active:not(:has(+ .content:empty)):after {
+  content: '\2212';
+}
+
+.content {
+  padding: 0 20px;
+  max-height: 0px;
+  margin-top: 0px;
+  margin-left: 1em;
+  color: black;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  background-color: white;
+}
 
 h1, h2, h3, h4, h5, h6 {
   color:#000;
@@ -152,8 +198,6 @@ th, td {
   border-bottom:1px solid #e5e5e5;
 }
 
-
-
 th {
   color:#444;
 }
@@ -259,12 +303,16 @@ footer {
   }
 
   .flex-child.one {
-  width: 100%;
+    width: 100%;
   }
 
   .flex-child.two {
-  width: 100%;
-  } 
+    width: 100%;
+  }
+
+  .collapsible {
+    width: 100%;
+  }
 
   header, section, footer {
     float:none;
@@ -311,12 +359,16 @@ footer {
   }
 
   .flex-child.one {
-  width: 100%;
+    width: 100%;
   }
 
   .flex-child.two {
-  width: 100%;
+    width: 100%;
   } 
+
+  .collapsible {
+    width: 100%;
+  }
 
   header {
     padding:0;
@@ -348,12 +400,16 @@ footer {
   }
 
   .flex-child.one {
-  width: 100%;
+    width: 100%;
   }
 
   .flex-child.two {
-  width: 100%;
-  } 
+    width: 100%;
+  }
+
+  .collapsible {
+    width: 100%;
+  }
 
   hr {
     width: auto;
