@@ -27,3 +27,9 @@ var coll = document.getElementsByClassName("collapsible");
       }
     });
   }
+  
+  document.querySelectorAll('.collapsible a').forEach(link => {
+  link.addEventListener('click', function (event) {
+    event.stopPropagation();   // stops the click from closing/opening the collapsible
+    });
+  });
